@@ -3,10 +3,12 @@
 > **A Modern Interactive Periodic Table, 3D Molecular Laboratory & Chemical Computing Engine**  
 > Built as a **100% local-first static web application** for **GitHub Pages**, local preview servers, and offline `docs/index.html` browsing — with **English (Primary) & Spanish (Secondary)** bilingual switching.
 
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Static%20Hosting-222222?style=for-the-badge&logo=githubpages&logoColor=white)](https://pages.github.com/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20Web%20App-10B981?style=for-the-badge&logo=githubpages&logoColor=white)](https://scaleto.github.io/Elemental-Core/)
 [![Local First](https://img.shields.io/badge/Local--First-Zero%20Backend-0EA5E9?style=for-the-badge)](./docs/index.html)
 [![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+
+### 🚀 [Launch Elemental Core Live → https://scaleto.github.io/Elemental-Core/](https://scaleto.github.io/Elemental-Core/)
 
 ---
 
@@ -122,7 +124,7 @@ For completely offline usage without running a server, open `docs/index.html` di
 1. Push or fork this repository to GitHub (default branch `main`).
 2. In your GitHub repository, open **Settings** ➔ **Pages**.
 3. Under **Build and deployment** ➔ **Source**, select **GitHub Actions**.
-4. Every push to `main` (or manual **Run workflow** dispatch) automatically runs `npm install` and `npm run build`, validates all 118 elements and `docs/` integrity, and deploys `docs/` to `https://<your-username>.github.io/<repo-name>/`.
+4. Every push to `main` (or manual **Run workflow** dispatch) automatically runs `npm install` and `npm run build`, validates all 118 elements and `docs/` integrity, and deploys `docs/` to `https://scaleto.github.io/Elemental-Core/`.
 
 ---
 
