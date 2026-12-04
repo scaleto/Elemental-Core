@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Elemental Core v2.0: Interactive periodic table with thermal phase simulator, 3D molecular laboratory, atomic comparison, and geopolitical analysis.">
+  <meta name="theme-color" content="#060a14">
+  <title>Elemental Core — Interactive Chemistry Suite</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23060a14'/%3E%3Ccircle cx='18' cy='18' r='3.5' fill='%2338bdf8'/%3E%3Cellipse cx='18' cy='18' rx='13' ry='5.5' fill='none' stroke='%2338bdf8' stroke-width='1.8' transform='rotate(30 18 18)'/%3E%3Cellipse cx='18' cy='18' rx='13' ry='5.5' fill='none' stroke='%23a78bfa' stroke-width='1.8' transform='rotate(-30 18 18)'/%3E%3Cellipse cx='18' cy='18' rx='13' ry='5.5' fill='none' stroke='%2310b981' stroke-width='1.6' transform='rotate(90 18 18)'/%3E%3C/svg%3E">
+
+  <!-- Modular Styles -->
+  <link rel="stylesheet" href="./assets/styles.css">
+
+  <!-- Chart.js and 3Dmol.js (deferred load) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.0.4/3Dmol-min.js" defer></script>
+
+  <!-- Google Fonts: Inter, Space Grotesk, Outfit & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+
+    <!-- MAIN HEADER -->
+    <header id="main-header">
+      <div class="logo">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <circle cx="18" cy="18" r="3.2" fill="#38bdf8"/>
+            <ellipse cx="18" cy="18" rx="14" ry="6" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.85" transform="rotate(30 18 18)"/>
+            <ellipse cx="18" cy="18" rx="14" ry="6" stroke="#a78bfa" stroke-width="1.5" stroke-opacity="0.75" transform="rotate(-30 18 18)"/>
+            <ellipse cx="18" cy="18" rx="14" ry="6" stroke="#10b981" stroke-width="1.4" stroke-opacity="0.6" transform="rotate(90 18 18)"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="logo-title-row">
+            <h1>Elemental Core</h1>
+            <span class="version-pill">v2.0</span>
+          </div>
+          <span class="tagline" data-i18n="header.tagline">Interactive Chemistry Observatory</span>
+        </div>
+      </div>
+
+      <nav id="main-nav" aria-label="Main navigation" data-i18n-aria="header.navAria">
+        <button id="nav-table" class="active" type="button" data-i18n="nav.table">Periodic Table</button>
+        <button id="nav-lab" type="button" data-i18n="nav.lab">3D Laboratory</button>
+        <button id="nav-compare" type="button" data-i18n="nav.compare">Compare (VS)</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-container">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="text" id="global-search" placeholder="Search element, Z, or molecule..." autocomplete="off" aria-label="Search element or molecule" data-i18n-placeholder="header.searchPlaceholder" data-i18n-aria="header.searchAria">
+          <kbd class="search-kbd" title="Press / to search" data-i18n-title="header.searchKbdTitle">/</kbd>
+          <div id="search-results" class="hidden" role="listbox"></div>
+        </div>
+        <div class="lang-switcher" role="group" aria-label="Language" data-i18n-aria="header.langAria">
+          <button type="button" class="lang-btn active" data-lang="en" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="es" title="Español">ES</button>
+        </div>
+        <button id="btn-app-info" class="header-icon-btn" type="button" title="Project info, DB coverage, and keyboard shortcuts" aria-label="Info and shortcuts" data-i18n-title="header.infoTitle" data-i18n-aria="header.infoAria">
+          ℹ
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+
+      <!-- VIEW 1: PERIODIC TABLE -->
+      <section id="periodic-table-view" class="view active">
+        <div id="filters-toolbar">
+          <div class="filter-controls">
+            <div class="control-block">
+              <label for="color-mode" class="toolbar-label" data-i18n="table.colorModeLabel">Color Map</label>
+              <select id="color-mode">
+                <option value="category" selected data-i18n="table.colorModeCategory">By Category</option>
+                <option value="electronegativity" data-i18n="table.colorModeElectronegativity">Electronegativity</option>
+                <option value="state" data-i18n="table.colorModeState">Physical State (T°)</option>
+                <option value="discovery" data-i18n="table.colorModeDiscovery">Discovery Year</option>
+                <option value="block" data-i18n="table.colorModeBlock">Orbital Block (s, p, d, f)</option>
+                <option value="atomic_radius" data-i18n="table.colorModeRadius">Atomic Radius</option>
+              </select>
+            </div>
+
+            <div class="control-block">
+              <span class="toolbar-label" data-i18n="table.phaseAtTemp">Phase at T°</span>
+              <div class="filter-group" role="group" aria-label="Filter by physical state" data-i18n-aria="table.phaseAria">
+                <button class="filter-btn active" data-filter="all" type="button" data-i18n="table.filterAll">All</button>
+                <button class="filter-btn" data-filter="solid" type="button" data-i18n="table.filterSolid">Solids</button>
+                <button class="filter-btn" data-filter="liquid" type="button" data-i18n="table.filterLiquid">Liquids</button>
+                <button class="filter-btn" data-filter="gas" type="button" data-i18n="table.filterGas">Gases</button>
+              </div>
+            </div>
+
+            <div class="temp-simulator" title="Simulate the physical state of all 118 elements by varying temperature" data-i18n-title="table.tempSimTitle">
+              <div class="temp-header">
+                <span class="toolbar-label" data-i18n="table.tempSimLabel">T° Simulator</span>
+                <span id="temp-display" class="temp-readout">298 K (25 °C)</span>
+              </div>
+              <div class="temp-controls-row">
+                <input type="range" id="temp-slider" min="0" max="6000" step="5" value="298" aria-label="Temperature in Kelvin" data-i18n-aria="table.tempSliderAria">
+                <div class="temp-presets">
+                  <button type="button" class="temp-preset-btn" data-temp="0">0 K</button>
+                  <button type="button" class="temp-preset-btn active" data-temp="298">298 K</button>
+                  <button type="button" class="temp-preset-btn" data-temp="1000">1000 K</button>
+                  <button type="button" class="temp-preset-btn" data-temp="3500">3500 K</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="toolbar-right">
+            <span id="visible-elements-badge" class="elements-count-pill">118 / 118</span>
+            <button id="toggle-advanced-filters" type="button" data-i18n="table.advancedFiltersDown">Advanced Filters ▼</button>
+          </div>
+        </div>
+
+        <aside id="advanced-filters" class="hidden">
+          <div class="advanced-content">
+            <div class="advanced-filter-group">
+              <label for="filter-category" data-i18n="table.categoryLabel">Category</label>
+              <select id="filter-category" class="advanced-select">
+                <option value="all" data-i18n="table.allCategories">All categories</option>
+                <option value="alkali_metal" data-i18n="table.catAlkali">Alkali Metals</option>
+                <option value="alkaline_earth_metal" data-i18n="table.catAlkaline">Alkaline Earth Metals</option>
+                <option value="transition_metal" data-i18n="table.catTransition">Transition Metals</option>
+                <option value="post_transition_metal" data-i18n="table.catPostTransition">Post-Transition Metals</option>
+                <option value="metalloid" data-i18n="table.catMetalloid">Metalloids</option>
+                <option value="non_metal" data-i18n="table.catNonmetal">Nonmetals</option>
+                <option value="halogen" data-i18n="table.catHalogen">Halogens</option>
+                <option value="noble_gas" data-i18n="table.catNoble">Noble Gases</option>
+                <option value="lanthanide" data-i18n="table.catLanthanide">Lanthanides</option>
+                <option value="actinide" data-i18n="table.catActinide">Actinides</option>
+              </select>
+            </div>
+
+            <div class="advanced-filter-group">
+              <label for="filter-block" data-i18n="table.blockLabel">Block</label>
+              <select id="filter-block" class="advanced-select">
+                <option value="all" data-i18n="table.allBlocks">All blocks</option>
+                <option value="s" data-i18n="table.blockS">s-block</option>
+                <option value="p" data-i18n="table.blockP">p-block</option>
+                <option value="d" data-i18n="table.blockD">d-block</option>
+                <option value="f" data-i18n="table.blockF">f-block</option>
+              </select>
+            </div>
+
+            <div class="advanced-filter-group">
+              <label for="filter-period" data-i18n="table.periodLabel">Period</label>
+              <select id="filter-period" class="advanced-select">
+                <option value="all" data-i18n="table.allPeriods">All periods</option>
+                <option value="1" data-i18n="table.period1">Period 1</option>
+                <option value="2" data-i18n="table.period2">Period 2</option>
+                <option value="3" data-i18n="table.period3">Period 3</option>
+                <option value="4" data-i18n="table.period4">Period 4</option>
+                <option value="5" data-i18n="table.period5">Period 5</option>
+                <option value="6" data-i18n="table.period6">Period 6</option>
+                <option value="7" data-i18n="table.period7">Period 7</option>
+              </select>
+            </div>
+
+            <div class="advanced-filter-group checkbox-group">
+              <label class="checkbox-pill">
+                <input type="checkbox" id="filter-radioactive">
+                <span data-i18n="table.radioactiveOnly">☢️ Radioactive Only</span>
+              </label>
+            </div>
+
+            <button id="reset-filters-btn" class="reset-filters-btn" type="button" data-i18n="table.resetFilters">🔄 Reset Filters</button>
+          </div>
+        </aside>
+
+        <div class="table-scroll-wrapper">
+          <div id="periodic-table-grid" role="grid" aria-label="Periodic Table of the Elements" data-i18n-aria="table.gridAria">
+            <!-- IUPAC headers, preview card, and 118 elements are generated here -->
+          </div>
+        </div>
+
+        <div id="legend">
+          <div class="legend-header-row">
+            <h3 data-i18n="table.legendCategories">Categories</h3>
+            <span class="legend-hint" data-i18n="table.legendHint">Click an item to filter · hover over any element</span>
+          </div>
+          <div class="legend-items"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: 3D MOLECULAR LABORATORY -->
+      <section id="laboratory-view" class="view hidden">
+        <div class="lab-presets-bar">
+          <div class="lab-presets-group">
+            <span class="presets-label" data-i18n="lab.quickMolecules">Quick molecules:</span>
+            <button type="button" class="lab-preset-btn" data-smiles="O" data-name="Water" data-name-en="Water" data-name-es="Agua" data-i18n="lab.presetWater">Water (H₂O)</button>
+            <button type="button" class="lab-preset-btn" data-smiles="CCO" data-name="Ethanol" data-name-en="Ethanol" data-name-es="Etanol" data-i18n="lab.presetEthanol">Ethanol</button>
+            <button type="button" class="lab-preset-btn" data-smiles="c1ccccc1" data-name="Benzene" data-name-en="Benzene" data-name-es="Benceno" data-i18n="lab.presetBenzene">Benzene</button>
+            <button type="button" class="lab-preset-btn" data-smiles="CN1C=NC2=C1C(=O)N(C(=O)N2C)C" data-name="Caffeine" data-name-en="Caffeine" data-name-es="Cafeína" data-i18n="lab.presetCaffeine">Caffeine</button>
+            <button type="button" class="lab-preset-btn" data-smiles="CC(=O)Oc1ccccc1C(=O)O" data-name="Aspirin" data-name-en="Aspirin" data-name-es="Aspirina" data-i18n="lab.presetAspirin">Aspirin</button>
+            <button type="button" class="lab-preset-btn" data-smiles="OCC1OC(O)C(O)C(O)C1O" data-name="Glucose" data-name-en="Glucose" data-name-es="Glucosa" data-i18n="lab.presetGlucose">Glucose</button>
+            <button type="button" class="lab-preset-btn" data-smiles="NCCc1ccc(O)c(O)c1" data-name="Dopamine" data-name-en="Dopamine" data-name-es="Dopamina" data-i18n="lab.presetDopamine">Dopamine</button>
+            <button type="button" class="lab-preset-btn" data-smiles="OS(=O)(=O)O" data-name="Sulfuric Acid" data-name-en="Sulfuric Acid" data-name-es="Ácido Sulfúrico" data-i18n="lab.presetSulfuric">H₂SO₄</button>
+          </div>
+          <div class="smiles-direct-bar">
+            <input type="text" id="lab-smiles-input" placeholder="Direct SMILES (e.g. CC(=O)Nc1ccc(O)cc1)..." aria-label="Direct SMILES code" data-i18n-placeholder="lab.smilesPlaceholder" data-i18n-aria="lab.smilesAria">
+            <button type="button" id="btn-apply-smiles" data-i18n="lab.applySmiles">Apply SMILES</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <!-- 2D Design Panel -->
+          <div id="design-panel" class="lab-panel">
+            <div class="lab-panel-header">
+              <h2 data-i18n="lab.designTitle">✏️ 2D Molecular Design</h2>
+              <span class="panel-subtitle" data-i18n="lab.designSubtitle">Interactive JSME editor</span>
+            </div>
+            <div id="element-selector"></div>
+            <div id="editor-container"></div>
+            <div class="action-buttons">
+              <button id="btn-analyze" class="primary" type="button" data-i18n="lab.btnAnalyze">⚡ Analyze &amp; Render 3D</button>
+              <button id="btn-load" type="button" data-i18n="lab.btnLibrary">📚 Library</button>
+              <button id="btn-add-molecule" class="btn-emerald" type="button" title="Create or import from PubChem into the permanent library" data-i18n="lab.btnNewMolecule" data-i18n-title="lab.btnNewMoleculeTitle">➕ New Molecule</button>
+              <button id="btn-save" type="button" title="Save to My Molecules" data-i18n="lab.btnSave" data-i18n-title="lab.btnSaveTitle">💾 Save</button>
+              <button id="btn-clear" type="button" data-i18n="lab.btnClear">🧹 Clear</button>
+            </div>
+          </div>
+
+          <!-- 3D Visualization Panel -->
+          <div id="visualization-panel" class="lab-panel">
+            <div class="lab-panel-header">
+              <h2 data-i18n="lab.vizTitle">🧊 3D Visualization</h2>
+              <div class="controls">
+                <label for="mol-style"><span data-i18n="lab.styleLabel">Style:</span>
+                  <select id="mol-style">
+                    <option value="ball-stick" selected data-i18n="lab.styleBallStick">Ball &amp; Stick</option>
+                    <option value="stick" data-i18n="lab.styleStick">Stick</option>
+                    <option value="sphere" data-i18n="lab.styleSphere">Sphere (CPK)</option>
+                    <option value="line" data-i18n="lab.styleLine">Line</option>
+                    <option value="surface" data-i18n="lab.styleSurface">Surface (VDW)</option>
+                  </select>
+                </label>
+                <button id="btn-toggle-spin" type="button" title="Toggle automatic rotation" data-i18n="lab.btnSpin" data-i18n-title="lab.btnSpinTitle">🔄 Spin</button>
+                <button id="btn-reset-view" type="button" data-i18n="lab.btnCenter">🎯 Center</button>
+              </div>
+            </div>
+            <div id="3dmol-container" class="mol3d-viewport"></div>
+
+            <div class="export-buttons">
+              <h4 data-i18n="lab.exportTitle">Export Structure</h4>
+              <div class="export-btn-group">
+                <button id="btn-export-smiles" class="export-btn" type="button" title="Copy SMILES to clipboard" data-i18n-title="lab.exportSmilesTitle">📝 SMILES</button>
+                <button id="btn-export-mol" class="export-btn" type="button" title="Download .mol file" data-i18n-title="lab.exportMolTitle">📄 MOL</button>
+                <button id="btn-export-sdf" class="export-btn" type="button" title="Download .sdf file" data-i18n-title="lab.exportSdfTitle">📋 SDF</button>
+                <button id="btn-export-png" class="export-btn" type="button" title="Download PNG image" data-i18n-title="lab.exportPngTitle">🖼️ PNG</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Console and Properties Panel -->
+          <div id="validation-panel" class="lab-panel full-width">
+            <div class="lab-panel-header">
+              <h2 data-i18n="lab.consoleTitle">🧪 Validation Console &amp; Calculated Properties</h2>
+              <span class="panel-subtitle" data-i18n="lab.consoleSubtitle">Valence check, molar mass, and percentage composition</span>
+            </div>
+            <div class="validation-content">
+              <div id="validation-log"></div>
+              <div id="properties-display">
+                <div class="prop-card">
+                  <h3 data-i18n="lab.propMw">Molecular Weight</h3>
+                  <p id="prop-mw">--</p>
+                </div>
+                <div class="prop-card">
+                  <h3 data-i18n="lab.propFormula">Molecular Formula</h3>
+                  <p id="prop-formula">--</p>
+                </div>
+                <div class="prop-card">
+                  <h3 data-i18n="lab.propAtoms">Atoms / Rings</h3>
+                  <p id="prop-atoms">--</p>
+                </div>
+                <div class="prop-card composition-card">
+                  <h3 data-i18n="lab.propComposition">Elemental Composition</h3>
+                  <div id="prop-composition">--</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: COMPARISON (VS MODE) -->
+      <section id="comparison-view" class="view hidden">
+        <div class="vs-selection-panel">
+          <div class="vs-header-block">
+            <h2 data-i18n="compare.title">⚔️ Element Comparator (VS Mode)</h2>
+            <p class="vs-subtitle" data-i18n="compare.subtitle">Contrast physical properties, periodic trends, 3D atomic structure, and quantitative battle</p>
+          </div>
+
+          <div class="vs-presets-bar">
+            <span class="presets-label" data-i18n="compare.suggestedDuels">Suggested duels:</span>
+            <button type="button" class="vs-preset-chip" data-a="11" data-b="19">Na vs K</button>
+            <button type="button" class="vs-preset-chip" data-a="6" data-b="14">C vs Si</button>
+            <button type="button" class="vs-preset-chip" data-a="26" data-b="29">Fe vs Cu</button>
+            <button type="button" class="vs-preset-chip" data-a="79" data-b="47">Au vs Ag</button>
+            <button type="button" class="vs-preset-chip" data-a="1" data-b="2">H vs He</button>
+            <button type="button" class="vs-preset-chip" data-a="9" data-b="17">F vs Cl</button>
+            <button type="button" class="vs-preset-chip" data-a="92" data-b="94">U vs Pu</button>
+          </div>
+
+          <div class="vs-selectors">
+            <div class="vs-selector-group">
+              <label for="vs-search-a" data-i18n="compare.elementA">Element A</label>
+              <div class="vs-search-container">
+                <input type="text" id="vs-search-a" class="vs-search-input" placeholder="Search symbol, name, or Z..." autocomplete="off" data-i18n-placeholder="compare.searchPlaceholder">
+                <div id="vs-suggestions-a" class="vs-suggestions hidden"></div>
+              </div>
+              <div id="vs-selected-a" class="vs-selected-badge"></div>
+            </div>
+
+            <div class="vs-actions">
+              <button id="vs-swap-btn" class="vs-action-btn" type="button" title="Swap elements" data-i18n-title="compare.swapTitle">⇄</button>
+              <span class="vs-divider">VS</span>
+              <button id="vs-random-btn" class="vs-action-btn" type="button" title="Random duel" data-i18n-title="compare.randomTitle">🎲</button>
+            </div>
+
+            <div class="vs-selector-group">
+              <label for="vs-search-b" data-i18n="compare.elementB">Element B</label>
+              <div class="vs-search-container">
+                <input type="text" id="vs-search-b" class="vs-search-input" placeholder="Search symbol, name, or Z..." autocomplete="off" data-i18n-placeholder="compare.searchPlaceholder">
+                <div id="vs-suggestions-b" class="vs-suggestions hidden"></div>
+              </div>
+              <div id="vs-selected-b" class="vs-selected-badge"></div>
+            </div>
+          </div>
+
+          <button id="vs-compare-btn" class="vs-compare-btn" type="button" disabled data-i18n="compare.btnCompare">⚔️ Compare Elements</button>
+        </div>
+
+        <div id="vs-results" class="vs-results hidden">
+          <div class="vs-element-cards">
+            <div id="vs-card-a" class="vs-element-card vs-card-a"></div>
+            <div class="vs-score-container">
+              <div id="vs-similarity-score" class="vs-score-badge">
+                <svg class="score-ring" viewBox="0 0 120 120">
+                  <circle class="score-ring-bg" cx="60" cy="60" r="52"/>
+                  <circle id="vs-score-arc" class="score-ring-fill" cx="60" cy="60" r="52"/>
+                </svg>
+                <div class="score-text-overlay">
+                  <span class="score-value">--%</span>
+                  <span class="score-label" data-i18n="compare.similarity">Similarity</span>
+                </div>
+              </div>
+            </div>
+            <div id="vs-card-b" class="vs-element-card vs-card-b"></div>
+          </div>
+
+          <div class="vs-properties-section">
+            <h3 data-i18n="compare.propsTitle">📊 Compared Properties</h3>
+            <div id="vs-properties-table" class="vs-properties-table"></div>
+          </div>
+
+          <div class="vs-charts-section">
+            <h3 data-i18n="compare.chartsTitle">📈 Comparative Charts (Normalized 0–100% Scale)</h3>
+            <div class="vs-charts-grid">
+              <div class="vs-chart-container">
+                <h4 data-i18n="compare.barChartTitle">Physical Properties (Actual values in tooltip)</h4>
+                <div class="vs-chart-canvas-wrap"><canvas id="vs-chart-bar"></canvas></div>
+              </div>
+              <div class="vs-chart-container">
+                <h4 data-i18n="compare.radarChartTitle">Chemical &amp; Periodic Profile</h4>
+                <div class="vs-chart-canvas-wrap"><canvas id="vs-chart-radar"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vs-3d-section">
+            <div class="vs-3d-header">
+              <h3 data-i18n="compare.models3dTitle">🔬 Simultaneous 3D Atomic Models</h3>
+              <label class="vs-3d-toggle">
+                <input type="checkbox" id="vs-sync-rotation" checked>
+                <span data-i18n="compare.syncRotation">Sync orbit rotation</span>
+              </label>
+            </div>
+            <div class="vs-3d-viewers">
+              <div class="vs-3d-card">
+                <div id="vs-3d-title-a" class="vs-3d-title" data-i18n="compare.elementA">Element A</div>
+                <div id="vs-atom-3d-a" class="vs-3d-viewer"></div>
+              </div>
+              <div class="vs-3d-card">
+                <div id="vs-3d-title-b" class="vs-3d-title" data-i18n="compare.elementB">Element B</div>
+                <div id="vs-atom-3d-b" class="vs-3d-viewer"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vs-analysis-section">
+            <div class="vs-analysis-grid">
+              <div id="vs-similarities" class="vs-analysis-panel vs-similarities">
+                <h4 data-i18n="compare.similaritiesTitle">🟢 Structural &amp; Periodic Similarities</h4>
+                <div class="vs-analysis-content"></div>
+              </div>
+              <div id="vs-differences" class="vs-analysis-panel vs-differences">
+                <h4 data-i18n="compare.differencesTitle">🔴 Notable Differences</h4>
+                <div class="vs-analysis-content"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vs-battle-section">
+            <h3 data-i18n="compare.battleTitle">🏆 Quantitative Battle Mode</h3>
+            <div id="vs-battle-results" class="vs-battle-results"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ELEMENT MODAL -->
+    <div id="element-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Element details" data-i18n-aria="modal.elementDialogAria">
+      <div class="modal-content">
+        <button class="close-modal" type="button" aria-label="Close modal" data-i18n-aria="modal.closeAria">&times;</button>
+
+        <div id="modal-element-header" class="modal-element-header"></div>
+
+        <nav class="modal-tabs" aria-label="Element sections" data-i18n-aria="modal.tabsAria">
+          <button class="tab-btn active" data-tab="dashboard" type="button" data-i18n="modal.tabDashboard">Dashboard</button>
+          <button class="tab-btn" data-tab="history" type="button" data-i18n="modal.tabHistory">History</button>
+          <button class="tab-btn" data-tab="applications" type="button" data-i18n="modal.tabApplications">Applications</button>
+          <button class="tab-btn" data-tab="future" type="button" data-i18n="modal.tabFuture">Future</button>
+          <button class="tab-btn" data-tab="geography" type="button" data-i18n="modal.tabGeography">Geography</button>
+          <button class="tab-btn" data-tab="properties" type="button" data-i18n="modal.tabProperties">Properties</button>
+          <button class="tab-btn" data-tab="atom-3d" type="button" data-i18n="modal.tabAtom3d">3D Model</button>
+          <button class="tab-btn" data-tab="compounds" type="button" data-i18n="modal.tabCompounds">Compounds</button>
+          <button class="tab-btn" data-tab="safety" type="button" data-i18n="modal.tabSafety">Safety</button>
+        </nav>
+
+        <div class="modal-body">
+          <div id="tab-dashboard" class="tab-content active"></div>
+          <div id="tab-history" class="tab-content hidden"></div>
+          <div id="tab-applications" class="tab-content hidden"></div>
+          <div id="tab-future" class="tab-content hidden"></div>
+          <div id="tab-geography" class="tab-content hidden"></div>
+          <div id="tab-properties" class="tab-content hidden"></div>
+          <div id="tab-atom-3d" class="tab-content hidden"></div>
+          <div id="tab-compounds" class="tab-content hidden"></div>
+          <div id="tab-safety" class="tab-content hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INFO AND SHORTCUTS MODAL -->
+    <div id="app-info-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Elemental Core Information" data-i18n-aria="info.dialogAria">
+      <div class="modal-content info-modal-content">
+        <button id="close-info-modal" class="close-modal" type="button" aria-label="Close" data-i18n-aria="info.closeAria">&times;</button>
+        <div class="info-modal-header">
+          <h2>⚛️ Elemental Core <span class="version-pill">v2.0.0</span></h2>
+          <p data-i18n="info.subtitle">Interactive educational chemistry suite powered by IUPAC data and 3D molecular visualization</p>
+        </div>
+        <div id="info-modal-body" class="info-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- GLOBAL TOAST CONTAINER -->
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- LOADING OVERLAY -->
+    <div id="loading-overlay" class="hidden">
+      <div class="spinner"></div>
+      <p data-i18n="common.loadingInit">Initializing Chemistry Observatory &amp; Database...</p>
+    </div>
+
+  </div>
+
+  <!-- Local Data & Modular Scripts -->
+  <script src="./data/database.js" defer></script>
+  <script src="./assets/app.js" defer></script>
+</body>
+</html>

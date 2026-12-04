@@ -1,0 +1,6 @@
+config_key,config_value,config_type,description,last_updated
+app_version,2.0.0,string,Final version of the Elemental Core application,20/11/2026
+maintenance_mode,FALSE,boolean,Maintenance mode active,20/11/2026
+welcome_message,Explore the universe of the elements,string,Welcome message,20/11/2026
+max_molecule_atoms,100,number,Atom limit for 3D rendering,20/11/2026
+enable_advanced_features,TRUE,boolean,"Enable advanced features (T° Simulator, SVG Map, 3D VS)",20/11/2026

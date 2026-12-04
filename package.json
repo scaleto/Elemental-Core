@@ -1,0 +1,31 @@
+{
+  "name": "elemental-core",
+  "version": "2.0.0",
+  "description": "Elemental Core - Interactive Periodic Table, 3D Molecular Laboratory & Chemical Computing Local Static Web App.",
+  "scripts": {
+    "build:dataset": "node scripts/generate_dataset.js",
+    "build:excel": "node scripts/build_excel_database.js",
+    "build:pages": "node scripts/build_github_pages.js",
+    "verify": "node scripts/verify_all_elements.js",
+    "build": "npm run build:dataset && npm run build:excel && npm run build:pages && npm run verify",
+    "preview": "npx --yes serve docs"
+  },
+  "keywords": [
+    "chemistry",
+    "periodic-table",
+    "molecular-viewer",
+    "static-web-app",
+    "github-pages",
+    "local-first",
+    "3dmol",
+    "jsme",
+    "threejs",
+    "web-app",
+    "science-education"
+  ],
+  "author": "Elemental Core Community",
+  "license": "MIT",
+  "devDependencies": {
+    "xlsx": "^0.18.5"
+  }
+}

@@ -1,0 +1,119 @@
+element_id,max_bonds,typical_bonds,can_form_double_bond,can_form_triple_bond,can_be_aromatic,lone_pairs,hybridization_states,bond_angles,molecular_geometry,electronegativity_category,metal_character,tends_to_gain_electrons,tends_to_lose_electrons,common_coordination_geometry
+1,1,1,FALSE,FALSE,FALSE,0,1s,180,Linear (terminal),medium,0.1,TRUE,TRUE,Terminal / Bridging (2)
+2,0,0,FALSE,FALSE,FALSE,1,1s² (full shell),N/A,Inert monatomic,none,0,FALSE,FALSE,None
+3,1,1,FALSE,FALSE,FALSE,0,ns¹ (ionic character),"90, 180 (crystal lattice)",Cubic ionic lattice,very_low,1,FALSE,TRUE,Octahedral / Cubic (6–8)
+4,4,2,FALSE,FALSE,FALSE,0,"sp, sp3","180, 109.5",Linear / Tetrahedral,low,0.92,FALSE,TRUE,Tetrahedral (4)
+5,4,3,FALSE,FALSE,TRUE,0,"sp2, sp3","120, 109.5",Trigonal planar / Tetrahedral,medium,0.3,FALSE,FALSE,Trigonal planar / Icosahedral
+6,4,4,TRUE,TRUE,TRUE,0,"sp, sp2, sp3","109.5, 120, 180","Tetrahedral, Trigonal planar, Linear",medium,0,TRUE,TRUE,Tetrahedral (4)
+7,4,3,TRUE,TRUE,TRUE,1,"sp, sp2, sp3","107, 120, 180",Trigonal pyramidal / Trigonal planar,high,0,TRUE,FALSE,Pyramidal / Tetrahedral (NH4+)
+8,3,2,TRUE,FALSE,TRUE,2,"sp2, sp3","104.5, 120",Bent,very_high,0,TRUE,FALSE,Bent / μ2-bridging
+9,1,1,FALSE,FALSE,FALSE,3,sp3,N/A (monovalent),Linear terminal,very_high,0,TRUE,FALSE,Terminal (1)
+10,0,0,FALSE,FALSE,FALSE,4,s²p⁶ (full octet),N/A,Inert monatomic,none,0,FALSE,FALSE,None
+11,1,1,FALSE,FALSE,FALSE,0,ns¹ (ionic character),"90, 180 (crystal lattice)",Cubic ionic lattice,very_low,1,FALSE,TRUE,Octahedral / Cubic (6–8)
+12,2,2,FALSE,FALSE,FALSE,0,ns² (ionic),"90, 180",Ionic lattice / Linear,low,0.92,FALSE,TRUE,Octahedral (6–8)
+13,6,3,FALSE,FALSE,FALSE,0,"sp2, sp3","120, 109.5",Trigonal planar / Tetrahedral,low,0.82,FALSE,TRUE,Octahedral / Tetrahedral
+14,6,4,FALSE,FALSE,FALSE,0,"sp3, sp3d2",109.5,Tetrahedral,medium,0.35,FALSE,TRUE,Tetrahedral / Octahedral
+15,5,3,TRUE,FALSE,TRUE,1,"sp3, sp3d","93.5, 109.5, 120",Trigonal pyramidal / Trigonal bipyramidal,medium,0.05,TRUE,FALSE,Tetrahedral / Trigonal bipyramidal
+16,6,2,TRUE,FALSE,TRUE,2,"sp3, sp3d, sp3d2","92, 109.5, 90",Bent / Tetrahedral / Octahedral,high,0,TRUE,FALSE,Octahedral (SF6) / Tetrahedral
+17,7,1,TRUE,FALSE,FALSE,3,"sp3, sp3d, sp3d2","90, 109.5, 180",Terminal / T-shaped / Square pyramidal,high,0,TRUE,FALSE,Octahedral / Linear in interhalogens
+18,0,0,FALSE,FALSE,FALSE,4,s²p⁶ (full octet),N/A,Inert monatomic,none,0,FALSE,FALSE,None
+19,1,1,FALSE,FALSE,FALSE,0,ns¹ (ionic character),"90, 180 (crystal lattice)",Cubic ionic lattice,very_low,1,FALSE,TRUE,Octahedral / Cubic (6–8)
+20,2,2,FALSE,FALSE,FALSE,0,ns² (ionic),"90, 180",Ionic lattice / Linear,low,0.92,FALSE,TRUE,Octahedral (6–8)
+21,6,4,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+22,6,4,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+23,6,4,TRUE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+24,8,4,TRUE,TRUE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+25,8,4,TRUE,TRUE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+26,8,4,TRUE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+27,6,4,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+28,6,4,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Square planar / Linear / Tetrahedral,low,0.88,FALSE,TRUE,Square planar (4) / Octahedral (6)
+29,6,2,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Square planar / Linear / Tetrahedral,low,0.88,FALSE,TRUE,Square planar (4) / Octahedral (6)
+30,6,2,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+31,6,3,FALSE,FALSE,FALSE,0,"sp2, sp3","120, 109.5",Trigonal planar / Tetrahedral,low,0.82,FALSE,TRUE,Octahedral / Tetrahedral
+32,6,4,FALSE,FALSE,FALSE,0,"sp3, sp3d2",90–109.5,Pyramidal / Octahedral,medium,0.5,FALSE,TRUE,Octahedral / Tetrahedral
+33,6,3,FALSE,FALSE,FALSE,1,"sp3, sp3d2",90–109.5,Pyramidal / Octahedral,medium,0.5,FALSE,TRUE,Octahedral / Tetrahedral
+34,6,2,TRUE,FALSE,FALSE,2,"sp3, sp3d, sp3d2","92, 109.5, 90",Bent / Tetrahedral / Octahedral,high,0.15,TRUE,FALSE,Octahedral (SF6) / Tetrahedral
+35,7,1,TRUE,FALSE,FALSE,3,"sp3, sp3d, sp3d2","90, 109.5, 180",Terminal / T-shaped / Square pyramidal,high,0,TRUE,FALSE,Octahedral / Linear in interhalogens
+36,4,0,FALSE,FALSE,FALSE,4,s²p⁶ (full octet),N/A,Monatomic / Square planar (XeF4),none,0,FALSE,FALSE,None
+37,1,1,FALSE,FALSE,FALSE,0,ns¹ (ionic character),"90, 180 (crystal lattice)",Cubic ionic lattice,very_low,1,FALSE,TRUE,Octahedral / Cubic (6–8)
+38,2,2,FALSE,FALSE,FALSE,0,ns² (ionic),"90, 180",Ionic lattice / Linear,low,0.92,FALSE,TRUE,Octahedral (6–8)
+39,6,4,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+40,6,4,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+41,6,4,TRUE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+42,8,4,TRUE,TRUE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+43,8,4,TRUE,TRUE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+44,8,4,TRUE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+45,6,4,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+46,6,4,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Square planar / Linear / Tetrahedral,low,0.88,FALSE,TRUE,Square planar (4) / Octahedral (6)
+47,6,2,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Square planar / Linear / Tetrahedral,low,0.88,FALSE,TRUE,Square planar (4) / Octahedral (6)
+48,6,2,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+49,6,3,FALSE,FALSE,FALSE,0,"sp2, sp3","120, 109.5",Trigonal planar / Tetrahedral,low,0.82,FALSE,TRUE,Octahedral / Tetrahedral
+50,6,4,FALSE,FALSE,FALSE,0,"sp3, sp3d2",90–109.5,Pyramidal / Octahedral,medium,0.78,FALSE,TRUE,Octahedral / Tetrahedral
+51,6,3,FALSE,FALSE,FALSE,1,"sp3, sp3d2",90–109.5,Pyramidal / Octahedral,medium,0.5,FALSE,TRUE,Octahedral / Tetrahedral
+52,6,3,FALSE,FALSE,FALSE,2,"sp3, sp3d2",90–109.5,Pyramidal / Octahedral,medium,0.5,FALSE,TRUE,Octahedral / Tetrahedral
+53,7,1,TRUE,FALSE,FALSE,3,"sp3, sp3d, sp3d2","90, 109.5, 180",Terminal / T-shaped / Square pyramidal,high,0,TRUE,FALSE,Octahedral / Linear in interhalogens
+54,8,0,TRUE,FALSE,FALSE,4,sp3d / sp3d2 (in fluorides),"90, 180",Monatomic / Square planar (XeF4),medium,0,FALSE,TRUE,Octahedral / Square planar
+55,1,1,FALSE,FALSE,FALSE,0,ns¹ (ionic character),"90, 180 (crystal lattice)",Cubic ionic lattice,very_low,1,FALSE,TRUE,Octahedral / Cubic (6–8)
+56,2,2,FALSE,FALSE,FALSE,0,ns² (ionic),"90, 180",Ionic lattice / Linear,low,0.92,FALSE,TRUE,Octahedral (6–8)
+57,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+58,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+59,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+60,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+61,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+62,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+63,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+64,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+65,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+66,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+67,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+68,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+69,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+70,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+71,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+72,6,4,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+73,6,4,TRUE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+74,8,4,TRUE,TRUE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+75,8,4,TRUE,TRUE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+76,8,4,TRUE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+77,6,4,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+78,6,4,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Square planar / Linear / Tetrahedral,low,0.88,FALSE,TRUE,Square planar (4) / Octahedral (6)
+79,6,2,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Square planar / Linear / Tetrahedral,low,0.88,FALSE,TRUE,Square planar (4) / Octahedral (6)
+80,6,2,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+81,6,3,FALSE,FALSE,FALSE,1,"sp2, sp3","120, 109.5",Trigonal planar / Tetrahedral,low,0.82,FALSE,TRUE,Octahedral / Tetrahedral
+82,6,4,FALSE,FALSE,FALSE,0,"sp3, sp3d2",90–109.5,Pyramidal / Octahedral,medium,0.78,FALSE,TRUE,Octahedral / Tetrahedral
+83,6,3,FALSE,FALSE,FALSE,1,"sp3, sp3d2",90–109.5,Pyramidal / Octahedral,medium,0.78,FALSE,TRUE,Octahedral / Tetrahedral
+84,6,3,FALSE,FALSE,FALSE,2,"sp3, sp3d2",90–109.5,Pyramidal / Octahedral,medium,0.78,FALSE,TRUE,Octahedral / Tetrahedral
+85,5,1,FALSE,FALSE,FALSE,3,"sp3, sp3d, sp3d2","90, 109.5, 180",Terminal / T-shaped / Square pyramidal,high,0.45,TRUE,FALSE,Octahedral / Linear in interhalogens
+86,4,0,FALSE,FALSE,FALSE,4,s²p⁶ (full octet),N/A,Monatomic / Square planar (XeF4),none,0,FALSE,TRUE,None
+87,1,1,FALSE,FALSE,FALSE,0,ns¹ (ionic character),"90, 180 (crystal lattice)",Cubic ionic lattice,very_low,1,FALSE,TRUE,Octahedral / Cubic (6–8)
+88,2,2,FALSE,FALSE,FALSE,0,ns² (ionic),"90, 180",Ionic lattice / Linear,low,0.92,FALSE,TRUE,Octahedral (6–8)
+89,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+90,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+91,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+92,9,3,TRUE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+93,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+94,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+95,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+96,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+97,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+98,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+99,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+100,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+101,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+102,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+103,9,3,FALSE,FALSE,FALSE,0,f-d-s coordinate,70–135 (high coordination),Square antiprismatic / Tricapped trigonal prismatic,low,0.9,FALSE,TRUE,Coordination 8–9
+104,6,4,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+105,6,4,TRUE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+106,8,4,TRUE,TRUE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+107,8,4,TRUE,TRUE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+108,8,4,TRUE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+109,6,4,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+110,6,4,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Square planar / Linear / Tetrahedral,low,0.88,FALSE,TRUE,Square planar (4) / Octahedral (6)
+111,6,2,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Square planar / Linear / Tetrahedral,low,0.88,FALSE,TRUE,Square planar (4) / Octahedral (6)
+112,6,2,FALSE,FALSE,FALSE,0,"d2sp3, sp3d2, dsp2","90, 109.5, 180",Octahedral / Tetrahedral,low,0.88,FALSE,TRUE,Octahedral (6)
+113,6,3,FALSE,FALSE,FALSE,1,"sp2, sp3","120, 109.5",Trigonal planar / Tetrahedral,low,0.82,FALSE,TRUE,Octahedral / Tetrahedral
+114,6,4,FALSE,FALSE,FALSE,0,"sp3, sp3d2",90–109.5,Pyramidal / Octahedral,medium,0.78,FALSE,TRUE,Octahedral / Tetrahedral
+115,6,3,FALSE,FALSE,FALSE,1,"sp3, sp3d2",90–109.5,Pyramidal / Octahedral,medium,0.78,FALSE,TRUE,Octahedral / Tetrahedral
+116,6,3,FALSE,FALSE,FALSE,2,"sp3, sp3d2",90–109.5,Pyramidal / Octahedral,medium,0.78,FALSE,TRUE,Octahedral / Tetrahedral
+117,5,1,FALSE,FALSE,FALSE,3,"sp3, sp3d, sp3d2","90, 109.5, 180",Terminal / T-shaped / Square pyramidal,high,0.45,TRUE,FALSE,Octahedral / Linear in interhalogens
+118,0,0,FALSE,FALSE,FALSE,4,s²p⁶ (full octet),N/A,Inert monatomic,none,0.35,FALSE,TRUE,None
